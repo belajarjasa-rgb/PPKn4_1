@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Petualangan Pahlawan Pancasila - Kelas 4 SD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-primary: #E63946;
+            --red-dark: #B51D29;
+            --gold-primary: #FFB703;
+            --gold-dark: #FB8500;
+            --blue-primary: #219EBC;
+            --blue-dark: #023047;
+            --green-primary: #2EC4B6;
+            --green-dark: #1B998B;
+            --bg-cream: #FFFDF7;
+            --text-dark: #1D3557;
+            --white: #FFFFFF;
+            --shadow-3d: 0 6px 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 75%, #C2E9FB 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Floating Background Elements */
+        .bg-decor {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.25;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Main Container */
+        .game-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 850px;
+            background: var(--bg-cream);
+            border-radius: 30px;
+            border: 6px solid var(--white);
+            box-shadow: 0 15px 35px rgba(2, 48, 71, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Bar Controls */
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: linear-gradient(90deg, var(--red-primary), var(--gold-dark));
+            color: var(--white);
+        }
+
+        .badge-mapel {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .control-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: var(--white);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 15px;
+            padding: 8px 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #CBD5E1;
+            transition: transform 0.1s, box-shadow 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-icon:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #CBD5E1;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            padding: 25px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- START SCREEN --- */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .illustrations-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .garuda-emblem {
+            width: 110px;
+            height: 110px;
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 5px 10px rgba(255, 183, 3, 0.4)); }
+            50% { transform: scale(1.06); filter: drop-shadow(0 8px 18px rgba(255, 183, 3, 0.7)); }
+        }
+
+        .game-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--red-primary);
+            text-shadow: 2px 2px 0 var(--gold-primary);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .game-subtitle {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--blue-dark);
+            background: #E0F2FE;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 2px dashed var(--blue-primary);
+        }
+
+        .form-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 22px;
+            max-width: 480px;
+            margin: 0 auto;
+            border: 3px solid #E2E8F0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 3px solid #CBD5E1;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--blue-primary);
+        }
+
+        .error-msg {
+            color: var(--red-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 3D Buttons */
+        .btn-3d {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-3d:active {
+            transform: translateY(6px);
+        }
+
+        .btn-start {
+            background: linear-gradient(180deg, #FF5964 0%, var(--red-primary) 100%);
+            box-shadow: var(--shadow-3d) var(--red-dark);
+        }
+        .btn-start:active { box-shadow: 0 0 0 var(--red-dark); }
+
+        .btn-next {
+            background: linear-gradient(180deg, #38BDF8 0%, var(--blue-primary) 100%);
+            box-shadow: var(--shadow-3d) var(--blue-dark);
+        }
+        .btn-next:active { box-shadow: 0 0 0 var(--blue-dark); }
+
+        .btn-prev {
+            background: linear-gradient(180deg, #FBBF24 0%, var(--gold-primary) 100%);
+            box-shadow: var(--shadow-3d) var(--gold-dark);
+            color: var(--text-dark);
+        }
+        .btn-prev:active { box-shadow: 0 0 0 var(--gold-dark); }
+
+        .btn-submit-cloud {
+            background: linear-gradient(180deg, #34D399 0%, var(--green-primary) 100%);
+            box-shadow: var(--shadow-3d) var(--green-dark);
+        }
+        .btn-submit-cloud:active { box-shadow: 0 0 0 var(--green-dark); }
+
+        .btn-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* --- GAMEPLAY SCREEN --- */
+        .player-hud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            padding: 12px 18px;
+            border-radius: 20px;
+            border: 3px solid #E2E8F0;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .hud-badge {
+            background: #FEF3C7;
+            color: #B45309;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 2px solid #FDE68A;
+        }
+
+        .hud-badge.blue {
+            background: #E0F2FE;
+            color: #0369A1;
+            border-color: #BAE6FD;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 18px;
+            background: #E2E8F0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid var(--white);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-primary), var(--red-primary));
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Question Box */
+        .question-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 24px;
+            border: 4px solid var(--blue-primary);
+            box-shadow: 0 8px 0 #BAE6FD;
+            margin-bottom: 22px;
+        }
+
+        .q-number-tag {
+            display: inline-block;
+            background: var(--blue-primary);
+            color: var(--white);
+            font-family: 'Fredoka', sans-serif;
+            padding: 5px 15px;
+            border-radius: 14px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-weight: 800;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 650px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--white);
+            border: 3px solid #CBD5E1;
+            box-shadow: 0 5px 0 #CBD5E1;
+            border-radius: 18px;
+            padding: 15px 18px;
+            text-align: left;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.15s ease;
+        }
+
+        .option-btn:hover:not(.locked) {
+            border-color: var(--blue-primary);
+            background: #F0F9FF;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: #FEF3C7;
+            border-color: var(--gold-dark);
+            box-shadow: 0 5px 0 var(--gold-dark);
+            transform: scale(1.02);
+        }
+
+        .option-btn.locked {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        .option-letter {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #E2E8F0;
+            color: var(--text-dark);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .option-btn.selected .option-letter {
+            background: var(--gold-dark);
+            color: var(--white);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .lock-notice {
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 12px;
+        }
+
+        /* --- RESULT SCREEN --- */
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .trophy-icon {
+            font-size: 4.5rem;
+            animation: bounce 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .motivation-banner {
+            background: linear-gradient(135deg, var(--gold-primary), #FDE047);
+            color: var(--text-dark);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35rem;
+            padding: 14px 20px;
+            border-radius: 20px;
+            border: 3px solid var(--white);
+            box-shadow: 0 6px 15px rgba(251, 133, 0, 0.3);
+            margin: 12px 0;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 8px solid var(--red-primary);
+            margin: 15px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.25);
+        }
+
+        .score-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--red-primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #64748B;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        @media (min-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: 14px;
+            border-radius: 18px;
+            border: 2px solid #E2E8F0;
+            text-align: center;
+        }
+
+        .stat-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 4px;
+        }
+
+        .stat-num {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .status-box {
+            padding: 14px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .status-success {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 2px solid #34D399;
+        }
+
+        .status-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 2px solid #F87171;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .result-actions {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decorative Icons -->
+    <div class="bg-decor" style="top: 8%; left: 6%;">⭐</div>
+    <div class="bg-decor" style="top: 15%; right: 8%; animation-delay: 1s;">🇮🇩</div>
+    <div class="bg-decor" style="bottom: 12%; left: 10%; animation-delay: 2s;">🛡️</div>
+    <div class="bg-decor" style="bottom: 10%; right: 7%; animation-delay: 3s;">🏆</div>
+
+    <div class="game-wrapper" id="gameContainer">
+        <!-- Top Controls -->
+        <div class="top-controls">
+            <div class="badge-mapel">📚 Pendidikan Pancasila • Kelas 4 SD</div>
+            <div class="control-btns">
+                <button class="btn-icon" id="btnMusic" onclick="toggleMusic()" title="Musik Latar">
+                    🔇 Musik: MATI
+                </button>
+                <button class="btn-icon" id="btnFullscreen" onclick="toggleFullscreen()" title="Layar Penuh">
+                    ⛶ FULLSCREEN
+                </button>
+            </div>
+        </div>
+
+        <!-- 1. START SCREEN -->
+        <div class="screen active" id="startScreen">
+            <div class="hero-section">
+                <div class="illustrations-row">
+                    <!-- SVG Ilustrasi Anak SD -->
+                    <svg width="85" height="85" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="#E0F2FE"/>
+                        <!-- Kepala -->
+                        <circle cx="50" cy="38" r="18" fill="#FDBA74"/>
+                        <!-- Rambut -->
+                        <path d="M32 35 Q50 15 68 35 Q68 22 50 20 Q32 22 32 35 Z" fill="#1E293B"/>
+                        <!-- Mata & Senyum -->
+                        <circle cx="44" cy="38" r="2.5" fill="#1E293B"/>
+                        <circle cx="56" cy="38" r="2.5" fill="#1E293B"/>
+                        <path d="M45 45 Q50 50 55 45" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Seragam Putih Merah -->
+                        <path d="M28 85 C28 62, 72 62, 72 85 Z" fill="#FFFFFF"/>
+                        <path d="M32 75 L68 75 L72 85 L28 85 Z" fill="#E63946"/>
+                        <!-- Dasi Merah -->
+                        <polygon points="50,56 46,62 50,74 54,62" fill="#E63946"/>
+                    </svg>
+
+                    <!-- SVG Lambang Perisai Garuda Pancasila -->
+                    <svg class="garuda-emblem" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="55" fill="#FFFBEB" stroke="#FFB703" stroke-width="4"/>
+                        <!-- Sayap Emas -->
+                        <path d="M15 45 Q35 30 50 50 L45 75 Q25 65 15 45 Z" fill="#FFB703"/>
+                        <path d="M105 45 Q85 30 70 50 L75 75 Q95 65 105 45 Z" fill="#FFB703"/>
+                        <!-- Perisai Tengah -->
+                        <path d="M42 35 H78 V62 C78 80 60 92 60 92 C60 92 42 80 42 62 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M42 35 H60 V60 H42 Z" fill="#E63946"/>
+                        <path d="M60 60 H78 V62 C78 72 70 82 60 89 Z" fill="#E63946"/>
+                        <line x1="42" y1="60" x2="78" y2="60" stroke="#1E293B" stroke-width="3"/>
+                        <line x1="60" y1="35" x2="60" y2="92" stroke="#1E293B" stroke-width="3"/>
+                        <!-- Bintang Tengah -->
+                        <rect x="52" y="52" width="16" height="16" fill="#1E293B"/>
+                        <polygon points="60,54 62,58 66,58 63,61 64,65 60,62 56,65 57,61 54,58 58,58" fill="#FFB703"/>
+                    </svg>
+
+                    <!-- SVG Bendera Merah Putih -->
+                    <svg width="85" height="85" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="#FEF2F2"/>
+                        <rect x="24" y="20" width="5" height="65" rx="2.5" fill="#94A3B8"/>
+                        <circle cx="26.5" cy="18" r="4" fill="#FFB703"/>
+                        <path d="M29 24 Q52 18 76 24 V42 Q52 36 29 42 Z" fill="#E63946"/>
+                        <path d="M29 42 Q52 36 76 42 V60 Q52 54 29 60 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                    </svg>
+                </div>
+
+                <h1 class="game-title">PETUALANGAN PAHLAWAN PANCASILA</h1>
+                <p class="game-subtitle">"Uji Pengetahuanmu, Jadilah Pahlawan Pancasila!"</p>
+            </div>
+
+            <div class="form-card">
+                <div class="input-group">
+                    <label for="studentName">🧑‍🎓 Nama Lengkap Siswa</label>
+                    <input type="text" id="studentName" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">🏫 Kelas</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: IV-A atau 4 SD" value="IV (Empat)" autocomplete="off">
+                </div>
+                <p class="error-msg" id="formError">⚠️ Ayo isi Nama Lengkap dan Kelas terlebih dahulu ya!</p>
+                <button class="btn-3d btn-start" onclick="startGame()">
+                    🚀 MULAI BERMAIN
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. GAMEPLAY SCREEN -->
+        <div class="screen" id="gameScreen">
+            <div class="player-hud">
+                <div class="hud-item">
+                    <span>🧑‍🎓 <span id="hudName">Siswa</span> (<span id="hudClass">4</span>)</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-badge blue">📝 Dikerjakan: <span id="hudAnswered">0</span>/35</span>
+                    <span class="hud-badge">⭐ Skor Sementara: <span id="hudScore">0</span></span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="q-number-tag" id="qCounter">Soal 1 dari 35</div>
+                <div class="question-text" id="questionText">Memuat pertanyaan...</div>
+            </div>
+
+            <div class="options-grid" id="optionsContainer">
+                <!-- Options generated dynamically -->
+            </div>
+
+            <div class="lock-notice" id="lockNotice">
+                💡 Pilih satu jawaban paling tepat, lalu tekan tombol <b>LANJUT</b>.
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-3d btn-prev" id="btnPrev" onclick="prevQuestion()">
+                    ⬅️ KEMBALI
+                </button>
+                <button class="btn-3d btn-next" id="btnNext" onclick="nextQuestion()">
+                    LANJUT ➡️
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. RESULT SCREEN -->
+        <div class="screen" id="resultScreen">
+            <div class="result-header">
+                <div class="trophy-icon">🏆</div>
+                <h2 class="game-title" style="font-size: 2rem;">PETUALANGAN SELESAI!</h2>
+                <div class="motivation-banner" id="motivationText">
+                    LUAR BIASA! Kamu Pahlawan Pancasila!
+                </div>
+            </div>
+
+            <div class="score-circle">
+                <div class="score-value" id="finalScore">100</div>
+                <div class="score-label">NILAI AKHIR</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-title">Nama Siswa</div>
+                    <div class="stat-num" id="resName">-</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Kelas</div>
+                    <div class="stat-num" id="resClass">-</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Waktu Pengerjaan</div>
+                    <div class="stat-num" id="resTime">00:00</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Jawaban Benar</div>
+                    <div class="stat-num" style="color: #10B981;" id="resCorrect">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Jawaban Salah</div>
+                    <div class="stat-num" style="color: #EF4444;" id="resWrong">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">Persentase</div>
+                    <div class="stat-num" style="color: #219EBC;" id="resPercent">0%</div>
+                </div>
+            </div>
+
+            <div class="status-box status-success" id="statusSuccess">
+                ✅ BERHASIL DIKIRIM! Hasil belajarmu sudah tersimpan ke Spreadsheet Guru.
+            </div>
+            <div class="status-box status-error" id="statusError">
+                ❌ Koneksi gagal! Data belum berhasil dikirim. Periksa internetmu dan coba lagi.
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-3d btn-submit-cloud" id="btnSendResult" onclick="sendDataToSpreadsheet()">
+                    📤 KIRIM HASIL
+                </button>
+                <button class="btn-3d btn-start" id="btnRetrySend" onclick="sendDataToSpreadsheet()" style="display: none;">
+                    🔄 COBA KIRIM LAGI
+                </button>
+                <button class="btn-3d btn-prev" onclick="restartGame()">
+                    🔁 MAIN LAGI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI GOOGLE APPS SCRIPT WEB APP URL
+        // Ganti URL di bawah ini dengan URL Web App hasil deploy Google Apps Script Anda!
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4bHbZ8Gx5VdsWhFsYf0iizSmwDiSbsfLH9ojLL3z6ZAeDyy-JbMfOQsWYlwP469yv/exec";
+
+        // =========================================================================
+        // BANK SOAL LENGKAP: 35 SOAL PENDIDIKAN PANCASILA KELAS 4 SD
+        // (30 Soal dari file SAS + 5 Soal Baru yang Relevan)
+        // =========================================================================
+        const MASTER_QUESTIONS = [
+            // --- 30 SOAL UTAMA DARI FILE SAS ---
+            {
+                q: "BPUPK merupakan badan penyelidik usaha persiapan kemerdekaan yang dibentuk atas dasar ....",
+                options: [
+                    "rencana yang sudah dipastikan akan dilaksanakan setelah kekalahan Jepang dari sekutu",
+                    "janji Jepang untuk kemerdekaan bangsa Indonesia",
+                    "desakan tokoh-tokoh Indonesia untuk mengambil langkah memerdekakan Indonesia setelah mengetahui kekalahan Jepang oleh sekutu",
+                    "kesepakatan dan waktu yang tepat untuk memperoleh kemerdekaan Indonesia dari Jepang"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Salah satu dari tugas utama BPUPK adalah ....",
+                options: [
+                    "menyelidiki sesuatu mengenai persiapan kemerdekaan Indonesia",
+                    "menentukan waktu ditetapkannya kemerdekaan Indonesia",
+                    "membentuk pemerintahan yang sah",
+                    "membentuk Dasar Negara dan Undang-Undang Dasar"
+                ],
+                answer: 0 // A
+            },
+            {
+                q: "Sidang BPUPKI dilaksanakan sebanyak dua kali sidang resmi dan satu kali sidang tak resmi. Sidang pertama BPUPKI pada tanggal 29 Mei sampai 1 Juni 1945 membahas tentang ....",
+                options: [
+                    "rancangan UUD",
+                    "dasar negara",
+                    "pelaksanaan proklamasi kemerdekaan",
+                    "pembentukan kabinet"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Mr. Muhammad Yamin mengemukakan pemikirannya tentang dasar negara pada sidang BPUPKI tanggal 29 Mei 1945 dengan beberapa rumusan dasar negara. Berikut ini yang bukan merupakan usulan rumusan dasar negara yang dikemukakan adalah ....",
+                options: [
+                    "Peri Kebangsaan",
+                    "Perikemanusiaan",
+                    "Kekeluargaan",
+                    "Peri Ketuhanan"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Berikut ini adalah rumusan dasar negara yang dikemukakan oleh Ir. Soekarno, kecuali ....",
+                options: [
+                    "Kebangsaan Indonesia",
+                    "Internasionalisme atau perikemanusiaan",
+                    "Mufakat atau Demokrasi",
+                    "Musyawarah"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Ir. Soekarno juga mengusulkan nama Pancasila untuk dasar negara. Pancasila terdiri dari kata panca dan sila, yang berarti ....",
+                options: [
+                    "panca berarti lima dan sila berarti norma",
+                    "panca berarti lima dan sila berarti asas",
+                    "panca berarti lima dan sila berarti aturan pokok",
+                    "panca berarti lima dan sila berarti kewajiban"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Pada saat sidang BPUPK I diakhiri pada tanggal 1 Juni 1945, dibentuklah Panitia Delapan yang diketuai oleh Ir. Soekarno. Panitia Delapan bertugas untuk ....",
+                options: [
+                    "mempersiapkan pelaksanaan sidang BPUPK II",
+                    "memeriksa usul-usul yang masuk, menampung dan melaporkannya kepada sidang BPUPK II",
+                    "menyusun Undang-Undang Dasar",
+                    "menetapkan waktu Proklamasi"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Rumusan bersama dasar negara Indonesia merdeka dikenal dengan ....",
+                options: [
+                    "Dasasila Bandung",
+                    "Piagam Jakarta",
+                    "Traktat Jakarta",
+                    "Piagam Bandung"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Tokoh kemerdekaan yang menjadi ketua dan wakil ketua Panitia Sembilan adalah ....",
+                options: [
+                    "Ir. Soekarno dan Drs. Moh. Hatta",
+                    "Ir. Soekarno dan Dr. K.R.T. Radjiman Wedyodiningrat",
+                    "Ir. Soekarno dan H. Agus Salim",
+                    "Ir. Soekarno dan Mr. Soepomo"
+                ],
+                answer: 0 // A
+            },
+            {
+                q: "Berdasarkan hasil sidang PPKI pada tanggal 18 Agustus 1945, rumusan Pancasila sebagai dasar negara tercantum dalam pembukaan UUD 1945 alinea ....",
+                options: [
+                    "pertama",
+                    "kedua",
+                    "ketiga",
+                    "keempat"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Dalam perumusan dasar negara, banyak sekali pendapat yang diajukan oleh para tokoh kemerdekaan, namun keputusan tetap dihasilkan melalui jalan musyawarah yang panjang sehingga disepakatilah dasar negara Pancasila. Hal ini menunjukkan bahwa para tokoh kemerdekaan tersebut mengedepankan nilai ....",
+                options: [
+                    "keadilan sosial",
+                    "persatuan dan kesatuan",
+                    "kemanusiaan",
+                    "tanpa pamrih"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Dalam merumuskan dasar negara, penekanan nilai semangat persatuan dan kesatuan sangat diutamakan oleh para pendiri bangsa. Hal ini dibuktikan dengan ....",
+                options: [
+                    "usul-usul yang langsung dapat diterima",
+                    "usulan yang diterima adalah yang berasal dari tokoh yang berpengaruh",
+                    "usulan yang paling masuk akal akan dapat disahkan",
+                    "setiap usulan ditampung dan dimusyawarahkan secara bersama-sama"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Norma merupakan kaidah atau aturan yang harus dipatuhi oleh setiap manusia dalam menjalankan berbagai aktivitas kehidupannya dalam lingkup ....",
+                options: [
+                    "keluarga",
+                    "keluarga dan masyarakat",
+                    "keluarga dan lingkungannya",
+                    "keluarga, masyarakat dan berbangsa bernegara"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Salah satu dari ciri-ciri dari norma adalah bersifat dinamis, artinya ....",
+                options: [
+                    "rigid atau kaku",
+                    "dapat diterima masyarakat dengan syarat tertentu",
+                    "dapat mengalami perubahan sesuai perkembangan masyarakat",
+                    "lingkup ruang yang sempit dan terbatas"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Hal yang menjadi latar belakang diperlukannya adanya norma dalam kehidupan adalah ....",
+                options: [
+                    "suku yang berbeda",
+                    "kepentingan yang berbeda-beda",
+                    "hubungan manusia dalam memenuhi tujuan untuk kepentingannya",
+                    "masyarakat yang majemuk"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Pernyataan berikut yang tepat berkaitan dengan norma adalah ....",
+                options: [
+                    "norma merupakan aturan yang mengikat dan ditakuti masyarakat",
+                    "norma dipengaruhi oleh kebiasaan atau adat istiadat masyarakat setempat",
+                    "norma merupakan peraturan tertulis dan tak tertulis",
+                    "norma cenderung bersifat umum di seluruh wilayah Indonesia dan harus dipatuhi dan dilaksanakan"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Pelanggaran terhadap norma agama dapat berdampak pada diri sendiri dan juga orang lain. Salah satu perilaku yang dapat dipupuk agar terjaga dari sikap yang melanggar norma agama adalah ....",
+                options: [
+                    "mempelajari agama yang berbeda",
+                    "mengikuti perayaan agama lain",
+                    "beribadah sesuai agama dan keyakinan masing-masing",
+                    "membandingkan ajaran agama lain dengan agama yang dianutnya"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Di bawah ini pernyataan yang tepat tentang manfaat penerapan norma agama bagi diri pribadi adalah ....",
+                options: [
+                    "norma agama dapat membuat hidup lebih bahagia",
+                    "norma agama dapat meningkatkan iman dan takwa",
+                    "norma agama dapat mengajarkan kita mengerti keadaan orang lain",
+                    "norma agama dapat memerlukan toleransi masyarakat"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Agar kita tidak melanggar norma agama dalam kehidupan sehari-hari, maka kita dapat bersikap dan berperilaku ....",
+                options: [
+                    "mempelajari agama yang berbeda",
+                    "mengikuti perayaan agama lain",
+                    "beribadah sesuai agama dan keyakinan masing-masing",
+                    "membandingkan ajaran agama lain dengan agama yang dianutnya"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Penyelenggaraan negara oleh pemerintah agar sesuai dengan aturan yang berlaku maka harus berdasarkan kepada norma ....",
+                options: [
+                    "agama",
+                    "kesusilaan",
+                    "kesopanan",
+                    "hukum"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Di bawah ini yang tidak termasuk dalam sifat norma hukum adalah ....",
+                options: [
+                    "tegas dan nyata",
+                    "memaksa",
+                    "mengikat",
+                    "fleksibel"
+                ],
+                answer: 3 // D
+            },
+            {
+                q: "Agar tidak terjadi gesekan antaranggota keluarga di rumah, maka hal yang sebaiknya dilakukan adalah ....",
+                options: [
+                    "beribadah tepat waktu",
+                    "membersihkan rumah secara teratur",
+                    "saling menghargai, menghormati, dan tolong-menolong dengan sesama anggota keluarga yang lain",
+                    "belajar sesuai jadwal"
+                ],
+                answer: 2 // C
+            },
+            {
+                q: "Selain kewajiban siswa dalam mematuhi aturan sekolah, siswa juga akan mendapatkan haknya sebagai siswa, di antaranya sebagai berikut ini, kecuali ....",
+                options: [
+                    "bertanya pada guru",
+                    "bermain-main di sekolah saat jam pelajaran",
+                    "menggunakan sarana belajar di sekolah",
+                    "mendapatkan pelajaran"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Musyawarah merupakan cara pengambilan keputusan bersama yang sesuai dengan prinsip ....",
+                options: [
+                    "kesetaraan",
+                    "demokrasi Pancasila",
+                    "keseimbangan",
+                    "kemakmuran"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Sikap yang harus dihindari untuk mewujudkan suatu kesepakatan atas permasalahan melalui musyawarah adalah ....",
+                options: [
+                    "memaksakan kehendak kepada anggota lain",
+                    "menyampaikan semua usulan yang sudah dicatat sebelumnya",
+                    "mencatat hal-hal yang penting pada usulan anggota lain",
+                    "memilih orang lain untuk berbicara dengan materi atau ide kita"
+                ],
+                answer: 0 // A
+            },
+            {
+                q: "Untuk memperoleh keputusan bersama, maka dalam musyawarah harus ....",
+                options: [
+                    "mementingkan kepentingan pribadi atau golongan daripada kepentingan bersama",
+                    "mementingkan kepentingan bersama dari kepentingan pribadi atau golongan",
+                    "mementingkan kelompok kita sendiri",
+                    "memperhatikan keputusan yang dianggap masuk akal saja"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Semboyan Bhinneka Tunggal Ika menjadi sangat penting di tengah keberagaman masyarakat untuk dipahami, dihayati dan dilaksanakan nilai-nilainya. Hal tersebut untuk mewujudkan kehidupan masyarakat yang ....",
+                options: [
+                    "kuat, mampu dan merdeka",
+                    "selaras, serasi dan seimbang",
+                    "maju, bebas, dan kuat",
+                    "merdeka, kuat, dan adidaya"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Salah satu contoh bentuk toleransi dalam kehidupan berbangsa dan bernegara adalah ....",
+                options: [
+                    "tidak mau bergaul dan berbaur dengan suku lain",
+                    "perasaan senasib sepenanggungan",
+                    "kepentingan pribadi lebih penting daripada kepentingan golongan",
+                    "menganggap suku sendiri lebih baik daripada suku lainnya"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Kalimat Bhinneka Tunggal Ika memiliki arti ....",
+                options: [
+                    "perbedaan akan membawa kemajuan bila bersatu",
+                    "meskipun berbeda-beda, tetap satu jua",
+                    "keanekaragaman membawa kejayaan negara",
+                    "perbedaan harus disatukan"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Sikap saling menghargai dan menghormati budaya daerah akan meningkatkan ....",
+                options: [
+                    "harga diri daerah",
+                    "martabat bangsa",
+                    "persatuan bangsa",
+                    "kecintaan kepada daerah"
+                ],
+                answer: 2 // C
+            },
+
+            // --- 5 SOAL TAMBAHAN YANG RELEVAN DENGAN MATERI ---
+            {
+                q: "Tokoh yang menjabat sebagai ketua BPUPKI adalah ....",
+                options: [
+                    "Dr. K.R.T. Radjiman Wedyodiningrat",
+                    "Ir. Soekarno",
+                    "Drs. Moh. Hatta",
+                    "Mr. Soepomo"
+                ],
+                answer: 0 // A
+            },
+            {
+                q: "Berbicara dengan bahasa yang halus, santun, dan menghormati orang yang lebih tua merupakan contoh penerapan norma ....",
+                options: [
+                    "kesusilaan",
+                    "kesopanan",
+                    "hukum",
+                    "agama"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Sanksi bagi seseorang yang melanggar norma kesusilaan biasanya berupa ....",
+                options: [
+                    "denda uang dan hukuman penjara",
+                    "rasa menyesal, malu, dan gelisah dalam hati nurani",
+                    "dikucilkan oleh warga sekitar",
+                    "mendapat dosa di akhirat"
+                ],
+                answer: 1 // B
+            },
+            {
+                q: "Apabila dalam musyawarah kelas tidak tercapai kata mufakat, maka pengambilan keputusan dapat dilakukan dengan cara ....",
+                options: [
+                    "voting atau pemungutan suara terbanyak",
+                    "membubarkan rapat kelas",
+                    "membiarkan ketua kelas memutuskan sendiri",
+                    "bertengkar sampai ada yang menang"
+                ],
+                answer: 0 // A
+            },
+            {
+                q: "Ketika teman dari daerah lain menampilkan tarian tradisional di pentas seni sekolah, sikap kita sebaiknya ....",
+                options: [
+                    "menertawakan gerakannya karena terlihat aneh",
+                    "menyaksikan dengan tertib dan memberikan tepuk tangan apresiasi",
+                    "meninggalkan tempat pertunjukan",
+                    "mengejek pakaian adat yang digunakannya"
+                ],
+                answer: 1 // B
+            }
+        ];
+
+        // =========================================================================
+        // STATE GAME
+        // =========================================================================
+        let gameState = {
+            studentName: "",
+            studentClass: "",
+            questions: [], // Array soal yang sudah diacak
+            currentIndex: 0,
+            userAnswers: [], // Menyimpan indeks pilihan user (null jika belum dijawab)
+            lockedQuestions: [], // Boolean: true jika sudah menekan LANJUT
+            startTime: null,
+            endTime: null,
+            elapsedSeconds: 0,
+            isSubmitted: false,
+            isSubmitting: false
+        };
+
+        // =========================================================================
+        // WEB AUDIO API (MUSIK LATAR & EFEK SUARA CERIA TANPA FILE EKSTERNAL)
+        // =========================================================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration, type = 'sine', vol = 0.08) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playClickSound() {
+            initAudio();
+            playTone(523.25, 0.12, 'triangle', 0.12); // C5
+        }
+
+        function toggleMusic() {
+            initAudio();
+            const btn = document.getElementById('btnMusic');
+            if (isMusicPlaying) {
+                clearInterval(musicInterval);
+                isMusicPlaying = false;
+                btn.innerHTML = "🔇 Musik: MATI";
+            } else {
+                isMusicPlaying = true;
+                btn.innerHTML = "🔊 Musik: NYALA";
+                // Melodi ceria sederhana (Garuda Pancasila / Nusantara vibe)
+                const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00];
+                let step = 0;
+                musicInterval = setInterval(() => {
+                    if (isMusicPlaying) {
+                        playTone(notes[step % notes.length], 0.35, 'sine', 0.04);
+                        step++;
+                    }
+                }, 450);
+            }
+        }
+
+        // =========================================================================
+        // FULLSCREEN CONTROL
+        // =========================================================================
+        function toggleFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) elem.requestFullscreen();
+                else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+
+        // =========================================================================
+        // SISTEM PENGACAKAN SOAL & PILIHAN JAWABAN (FISHER-YATES SHUFFLE)
+        // =========================================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareRandomizedQuestions() {
+            // 1. Acak urutan 35 soal
+            const shuffledQs = shuffleArray(MASTER_QUESTIONS);
+
+            // 2. Acak urutan pilihan A, B, C, D pada setiap soal & perbarui kunci jawaban
+            return shuffledQs.map(item => {
+                const correctText = item.options[item.answer];
+                const shuffledOptions = shuffleArray(item.options);
+                const newCorrectIndex = shuffledOptions.indexOf(correctText);
+
+                return {
+                    question: item.q,
+                    options: shuffledOptions,
+                    correctIndex: newCorrectIndex
+                };
+            });
+        }
+
+        // =========================================================================
+        // NAVIGASI LAYAR & LOGIKA PERMAINAN
+        // =========================================================================
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startGame() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const classInput = document.getElementById('studentClass').value.trim();
+            const errorEl = document.getElementById('formError');
+
+            if (!nameInput || !classInput) {
+                errorEl.style.display = 'block';
+                return;
+            }
+            errorEl.style.display = 'none';
+            playClickSound();
+
+            // Reset & Inisialisasi State
+            gameState.studentName = nameInput;
+            gameState.studentClass = classInput;
+            gameState.questions = prepareRandomizedQuestions();
+            gameState.currentIndex = 0;
+            gameState.userAnswers = new Array(35).fill(null);
+            gameState.lockedQuestions = new Array(35).fill(false);
+            gameState.startTime = Date.now();
+            gameState.isSubmitted = false;
+            gameState.isSubmitting = false;
+
+            // Update HUD
+            document.getElementById('hudName').textContent = gameState.studentName;
+            document.getElementById('hudClass').textContent = gameState.studentClass;
+
+            showScreen('gameScreen');
+            renderQuestion();
+        }
+
+        function calculateTempScore() {
+            let correctCount = 0;
+            gameState.questions.forEach((q, idx) => {
+                if (gameState.userAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+            return Math.round((correctCount / 35) * 100);
+        }
+
+        function renderQuestion() {
+            const idx = gameState.currentIndex;
+            const qObj = gameState.questions[idx];
+            const isLocked = gameState.lockedQuestions[idx];
+            const selectedAns = gameState.userAnswers[idx];
+
+            // Update Counter & Progress
+            document.getElementById('qCounter').textContent = `Soal ${idx + 1} dari 35`;
+            document.getElementById('questionText').textContent = qObj.question;
+
+            const answeredCount = gameState.userAnswers.filter(a => a !== null).length;
+            document.getElementById('hudAnswered').textContent = answeredCount;
+            document.getElementById('hudScore').textContent = calculateTempScore();
+
+            const progressPercent = ((idx + 1) / 35) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Render Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qObj.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                if (selectedAns === optIdx) btn.classList.add('selected');
+                if (isLocked) btn.classList.add('locked');
+
+                btn.innerHTML = `
+                    <span class="option-letter">${letters[optIdx]}</span>
+                    <span>${optText}</span>
+                `;
+
+                btn.onclick = () => selectOption(optIdx);
+                container.appendChild(btn);
+            });
+
+            // Notice Status
+            const lockNotice = document.getElementById('lockNotice');
+            if (isLocked) {
+                lockNotice.innerHTML = "🔒 Jawaban pada soal ini sudah dikunci dan tidak dapat diubah.";
+            } else {
+                lockNotice.innerHTML = "💡 Pilih satu jawaban paling tepat, lalu tekan tombol <b>LANJUT</b>.";
+            }
+
+            // Navigation Buttons State
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            if (idx === 0) {
+                btnPrev.classList.add('btn-disabled');
+            } else {
+                btnPrev.classList.remove('btn-disabled');
+            }
+
+            if (selectedAns === null) {
+                btnNext.classList.add('btn-disabled');
+            } else {
+                btnNext.classList.remove('btn-disabled');
+            }
+
+            btnNext.innerHTML = (idx === 34) ? "🏁 SELESAI & LIHAT NILAI" : "LANJUT ➡️";
+        }
+
+        function selectOption(optIdx) {
+            const idx = gameState.currentIndex;
+            // Cegah perubahan jika soal sudah dilanjutkan sebelumnya
+            if (gameState.lockedQuestions[idx]) return;
+
+            playClickSound();
+            gameState.userAnswers[idx] = optIdx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (gameState.currentIndex > 0) {
+                playClickSound();
+                gameState.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const idx = gameState.currentIndex;
+            if (gameState.userAnswers[idx] === null) return;
+
+            playClickSound();
+            // Kunci jawaban soal saat siswa menekan LANJUT
+            gameState.lockedQuestions[idx] = true;
+
+            if (idx < 34) {
+                gameState.currentIndex++;
+                renderQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        // =========================================================================
+        // PENILAIAN OTOMATIS & HALAMAN HASIL
+        // =========================================================================
+        function formatDuration(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${String(mins).padStart(2, '0')} menit ${String(secs).padStart(2, '0')} detik`;
+        }
+
+        function finishGame() {
+            gameState.endTime = Date.now();
+            gameState.elapsedSeconds = Math.max(1, Math.round((gameState.endTime - gameState.startTime) / 1000));
+
+            let correct = 0;
+            gameState.questions.forEach((q, idx) => {
+                if (gameState.userAnswers[idx] === q.correctIndex) {
+                    correct++;
+                }
+            });
+
+            const wrong = 35 - correct;
+            const finalScore = Number(((correct / 35) * 100).toFixed(2));
+            const displayScore = Math.round(finalScore);
+            const percentage = `${displayScore}%`;
+
+            // Pesan Motivasi
+            let motivation = "";
+            if (displayScore >= 90) {
+                motivation = "🌟 LUAR BIASA! Kamu Pahlawan Pancasila!";
+            } else if (displayScore >= 80) {
+                motivation = "👏 HEBAT! Terus pertahankan prestasimu!";
+            } else if (displayScore >= 70) {
+                motivation = "👍 BAGUS! Terus belajar dan berlatih!";
+            } else {
+                motivation = "💪 TETAP SEMANGAT! Ayo belajar lagi!";
+            }
+
+            // Tampilkan Data di Halaman Hasil
+            document.getElementById('motivationText').textContent = motivation;
+            document.getElementById('finalScore').textContent = displayScore;
+            document.getElementById('resName').textContent = gameState.studentName;
+            document.getElementById('resClass').textContent = gameState.studentClass;
+            document.getElementById('resTime').textContent = formatDuration(gameState.elapsedSeconds);
+            document.getElementById('resCorrect').textContent = `${correct} Soal`;
+            document.getElementById('resWrong').textContent = `${wrong} Soal`;
+            document.getElementById('resPercent').textContent = percentage;
+
+            // Simpan ringkasan untuk dikirim ke Spreadsheet
+            gameState.resultPayload = {
+                namaLengkap: gameState.studentName,
+                kelas: gameState.studentClass,
+                mataPelajaran: "Pendidikan Pancasila",
+                jumlahSoal: 35,
+                jawabanBenar: correct,
+                jawabanSalah: wrong,
+                nilaiAkhir: displayScore,
+                persentase: percentage,
+                waktuPengerjaan: formatDuration(gameState.elapsedSeconds)
+            };
+
+            // Reset Tombol & Notifikasi Pengiriman
+            document.getElementById('statusSuccess').style.display = 'none';
+            document.getElementById('statusError').style.display = 'none';
+            const btnSend = document.getElementById('btnSendResult');
+            btnSend.style.display = 'flex';
+            btnSend.classList.remove('btn-disabled');
+            btnSend.innerHTML = "📤 KIRIM HASIL";
+            document.getElementById('btnRetrySend').style.display = 'none';
+
+            showScreen('resultScreen');
+
+            // Otomatis kirim hasil ke Google Spreadsheet saat permainan selesai
+            sendDataToSpreadsheet();
+        }
+
+        // =========================================================================
+        // PENGIRIMAN DATA KE GOOGLE SPREADSHEET (GOOGLE APPS SCRIPT)
+        // =========================================================================
+        async function sendDataToSpreadsheet() {
+            if (gameState.isSubmitted || gameState.isSubmitting) return;
+
+            const btnSend = document.getElementById('btnSendResult');
+            const btnRetry = document.getElementById('btnRetrySend');
+            const statusSuccess = document.getElementById('statusSuccess');
+            const statusError = document.getElementById('statusError');
+
+            // Validasi jika URL belum diisi oleh guru
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
+                statusError.textContent = "⚠️ URL Google Apps Script belum dipasang di dalam file index.html!";
+                statusError.style.display = 'block';
+                return;
+            }
+
+            gameState.isSubmitting = true;
+            btnSend.classList.add('btn-disabled');
+            btnSend.innerHTML = "⏳ MENGIRIM DATA...";
+            btnRetry.style.display = 'none';
+            statusError.style.display = 'none';
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify(gameState.resultPayload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("HTTP Error: " + response.status);
+                }
+
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    gameState.isSubmitted = true;
+                    gameState.isSubmitting = false;
+                    statusSuccess.style.display = 'block';
+                    btnSend.innerHTML = "✅ BERHASIL DIKIRIM";
+                    playTone(659.25, 0.15, 'triangle', 0.15);
+                    setTimeout(() => playTone(880.00, 0.25, 'triangle', 0.15), 150);
+                } else {
+                    throw new Error(result.message || "Gagal menyimpan ke Spreadsheet");
+                }
+            } catch (error) {
+                console.error("Error pengiriman:", error);
+                gameState.isSubmitting = false;
+                statusError.textContent = "❌ Data belum berhasil dikirim! Periksa koneksi internetmu lalu klik COBA KIRIM LAGI.";
+                statusError.style.display = 'block';
+                btnSend.style.display = 'none';
+                btnRetry.style.display = 'flex';
+            }
+        }
+
+        function restartGame() {
+            playClickSound();
+            showScreen('startScreen');
+        }
+    </script>
+</body>
+</html>
